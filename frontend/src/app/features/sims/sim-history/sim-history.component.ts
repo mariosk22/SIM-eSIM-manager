@@ -27,7 +27,7 @@ import { SimAssignmentHistory } from '../../../core/models/sim-assignment-histor
             &nbsp;|&nbsp;
             <strong>Stav:</strong> {{ currentSim.status }}
             &nbsp;|&nbsp;
-            <strong>Aktuálny zákazník:</strong> {{ currentSim.customerName || '—' }}
+            <strong>Aktuálny zákazník:</strong> {{ currentSim.customerName || '-' }}
           </p>
         }
 
@@ -44,11 +44,11 @@ import { SimAssignmentHistory } from '../../../core/models/sim-assignment-histor
           <tbody>
             @for (item of history(); track item.id) {
               <tr>
-                <td>{{ item.customerName || '—' }}</td>
+                <td>{{ item.customerName || '-' }}</td>
                 <td>{{ item.assignedAt | date: 'd.M.yyyy H:mm' }}</td>
-                <td>{{ item.unassignedAt ? (item.unassignedAt | date: 'd.M.yyyy H:mm') : '—' }}</td>
+                <td>{{ item.unassignedAt ? (item.unassignedAt | date: 'd.M.yyyy H:mm') : '-' }}</td>
                 <td>{{ item.active ? 'Aktuálny vlastník' : 'Predchádzajúci vlastník' }}</td>
-                <td>{{ item.note || '—' }}</td>
+                <td>{{ item.note || '-' }}</td>
               </tr>
             } @empty {
               @if (!loading()) {

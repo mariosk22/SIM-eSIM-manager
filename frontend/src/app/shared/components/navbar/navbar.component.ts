@@ -1,12 +1,11 @@
-import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-
+﻿import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 
 @Component({
-    selector: 'app-navbar',
-    imports: [RouterLink, RouterLinkActive],
-    template: `
+  selector: 'app-navbar',
+  imports: [RouterLink, RouterLinkActive],
+  template: `
     <nav class="navbar">
       <div class="nav-container">
         <div class="nav-brand">SIM/eSIM Manager</div>
@@ -14,7 +13,7 @@ import { AuthService } from '../../../core/auth/auth.service';
           <div class="nav-links">
             <a routerLink="/sims" routerLinkActive="active">SIM karty</a>
             <a routerLink="/customers" routerLinkActive="active">Zákazníci</a>
-            <a routerLink="/reviews" routerLinkActive="active">Recenzie</a>
+            <a routerLink="/notes" routerLinkActive="active">Záznamy komunikácie</a>
             <button class="logout-btn" (click)="logout()">Odhlásiť sa</button>
           </div>
         } @else {
@@ -25,8 +24,8 @@ import { AuthService } from '../../../core/auth/auth.service';
       </div>
     </nav>
   `,
-    changeDetection: ChangeDetectionStrategy.Eager,
-    styles: [`
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styles: [`
     .navbar {
       background-color: #1976d2;
       color: white;

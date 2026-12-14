@@ -7,10 +7,10 @@ import { SimListItemComponent } from '../components/sim-list-item/sim-list-item.
 import { Router } from '@angular/router';
 
 @Component({
-    selector: 'app-sims-list',
-    imports: [RouterLink, SimListItemComponent],
-    changeDetection: ChangeDetectionStrategy.Eager,
-    template: `
+  selector: 'app-sims-list',
+  imports: [RouterLink, SimListItemComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `
     <div class="container">
       <div class="card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">

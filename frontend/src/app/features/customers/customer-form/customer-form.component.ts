@@ -11,7 +11,6 @@ interface CustomerFormModel {
   phone: string;
 }
 
-const NAME_PATTERN = /^[\p{L}][\p{L} '-]*$/u;
 const PHONE_PATTERN = /^\+?[0-9]{9,19}$/;
 
 @Component({
@@ -28,7 +27,7 @@ const PHONE_PATTERN = /^\+?[0-9]{9,19}$/;
             <label for="firstName">Meno *</label>
             <input id="firstName" type="text" [formField]="customerForm.firstName">
             @if (customerForm.firstName().touched() && customerForm.firstName().invalid()) {
-              <div class="error-text">Meno môže obsahovať iba písmená (vrátane diakritiky), medzery, pomlčky a apostrofy (max. 50 znakov)</div>
+              <div class="error-text">Meno je povinné</div>
             }
           </div>
 
@@ -36,7 +35,7 @@ const PHONE_PATTERN = /^\+?[0-9]{9,19}$/;
             <label for="lastName">Priezvisko *</label>
             <input id="lastName" type="text" [formField]="customerForm.lastName">
             @if (customerForm.lastName().touched() && customerForm.lastName().invalid()) {
-              <div class="error-text">Priezvisko môže obsahovať iba písmená (vrátane diakritiky), medzery, pomlčky a apostrofy (max. 50 znakov)</div>
+              <div class="error-text">Priezvisko je povinné</div>
             }
           </div>
 
@@ -44,13 +43,13 @@ const PHONE_PATTERN = /^\+?[0-9]{9,19}$/;
             <label for="email">E-mail *</label>
             <input id="email" type="email" [formField]="customerForm.email">
             @if (customerForm.email().touched() && customerForm.email().invalid()) {
-              <div class="error-text">Zadaj platný e-mail (max. 100 znakov)</div>
+              <div class="error-text">Zadajte platný e-mail</div>
             }
           </div>
 
           <div class="form-group">
             <label for="phone">Telefón</label>
-            <input id="phone" type="text" [formField]="customerForm.phone">
+            <input id="phone" type="text" [formField]="customerForm.phone" placeholder="+421901234567">
             @if (customerForm.phone().touched() && customerForm.phone().invalid()) {
               <div class="error-text">Telefón môže obsahovať iba číslice, prípadne úvodné + (9 až 19 číslic)</div>
             }
@@ -81,10 +80,8 @@ export class CustomerFormComponent implements OnInit {
   readonly customerForm = form(this.customerModel, (path) => {
     required(path.firstName);
     maxLength(path.firstName, 50);
-    pattern(path.firstName, NAME_PATTERN);
     required(path.lastName);
     maxLength(path.lastName, 50);
-    pattern(path.lastName, NAME_PATTERN);
     required(path.email);
     email(path.email);
     maxLength(path.email, 100);
@@ -115,7 +112,6 @@ export class CustomerFormComponent implements OnInit {
 
   onSubmit(event: Event) {
     event.preventDefault();
-
     if (this.customerForm().invalid()) {
       this.customerForm().markAsTouched();
       return;

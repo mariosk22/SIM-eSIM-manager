@@ -28,13 +28,23 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
-    path: 'sims/:id/reviews',
-    loadComponent: () => import('./features/reviews/sim-reviews/sim-reviews.component').then(m => m.SimReviewsComponent),
+    path: 'sims/:id/notes',
+    loadComponent: () => import('./features/notes/sim-notes/sim-notes.component').then(m => m.SimNotesComponent),
     canActivate: [authGuard]
   },
   {
-    path: 'reviews',
-    loadComponent: () => import('./features/reviews/reviews-list/reviews-list.component').then(m => m.ReviewsListComponent),
+    path: 'notes',
+    loadComponent: () => import('./features/notes/notes-list/notes-list.component').then(m => m.NotesListComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'notes/add',
+    loadComponent: () => import('./features/notes/note-form/note-form.component').then(m => m.NoteFormComponent),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'notes/edit/:id',
+    loadComponent: () => import('./features/notes/note-form/note-form.component').then(m => m.NoteFormComponent),
     canActivate: [authGuard]
   },
   {
