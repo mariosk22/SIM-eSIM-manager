@@ -2,7 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
-import { LoginRequest, LoginResponse } from '../models/auth.model';
+import { LoginRequest, LoginResponse, RegisterRequest } from '../models/auth.model';
 import { API_BASE_URL } from '../config/api.config';
 
 @Injectable({
@@ -18,12 +18,13 @@ export class AuthService {
 
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`, request).pipe(
-      tap(response => {
-        localStorage.setItem('token', response.token);
-        localStorage.setItem('username', response.username);
-        localStorage.setItem('role', response.role);
-        this._isLoggedIn.set(true);
-      })
+      tap(response => this.storeSession(response))
+    );
+  }
+
+  register(request: RegisterRequest): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/register`, request).pipe(
+      tap(response => this.storeSession(response))
     );
   }
 
@@ -37,6 +38,17 @@ export class AuthService {
 
   getToken(): string | null {
     return localStorage.getItem('token');
+  }
+
+  getUsername(): string | null {
+    return localStorage.getItem('username');
+  }
+
+  private storeSession(response: LoginResponse): void {
+    localStorage.setItem('token', response.token);
+    localStorage.setItem('username', response.username);
+    localStorage.setItem('role', response.role);
+    this._isLoggedIn.set(true);
   }
 
   private hasToken(): boolean {

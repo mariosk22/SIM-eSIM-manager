@@ -19,6 +19,7 @@ import { AuthService } from '../../../core/auth/auth.service';
         } @else {
           <div class="nav-links">
             <a routerLink="/login" routerLinkActive="active">Prihlásenie</a>
+            <a routerLink="/register" routerLinkActive="active">Registrácia</a>
           </div>
         }
       </div>

@@ -1,6 +1,6 @@
 import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormField, form, required } from '@angular/forms/signals';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 
 interface LoginModel {
@@ -10,7 +10,7 @@ interface LoginModel {
 
 @Component({
   selector: 'app-login',
-  imports: [FormField],
+  imports: [FormField, RouterLink],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="container">
@@ -33,11 +33,15 @@ interface LoginModel {
             }
           </div>
 
-          <button type="submit" class="btn btn-primary" [disabled]="loginForm().invalid() || loading">
-            {{ loading ? 'Prihlasujem...' : 'Prihlásiť sa' }}
+          <button type="submit" class="btn btn-primary" [disabled]="loginForm().invalid() || loading()">
+            {{ loading() ? 'Prihlasujem...' : 'Prihlásiť sa' }}
           </button>
         </form>
+
         <p style="margin-top: 16px; font-size: 13px; color: #666;">
+          Nemáš účet? <a routerLink="/register">Zaregistruj sa</a>
+        </p>
+        <p style="margin-top: 8px; font-size: 13px; color: #666;">
           Testovací účet: admin / admin123
         </p>
       </div>
@@ -49,30 +53,28 @@ export class LoginComponent {
   private router = inject(Router);
 
   readonly loginModel = signal<LoginModel>({ username: '', password: '' });
-
   readonly loginForm = form(this.loginModel, (path) => {
     required(path.username);
     required(path.password);
   });
 
-  loading = false;
+  loading = signal(false);
 
   onSubmit(event: Event) {
     event.preventDefault();
-
     if (this.loginForm().invalid()) {
       this.loginForm().markAsTouched();
       return;
     }
 
-    this.loading = true;
+    this.loading.set(true);
     this.authService.login(this.loginForm().value()).subscribe({
       next: () => {
-        this.loading = false;
+        this.loading.set(false);
         this.router.navigate(['/sims']);
       },
       error: () => {
-        this.loading = false;
+        this.loading.set(false);
       }
     });
   }
